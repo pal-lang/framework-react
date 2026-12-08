@@ -1,0 +1,63 @@
+{
+  "name": "@pal-lang/framework-react",
+  "version": "0.1.0",
+  "description": "PAL framework plugin for React: component tags and the values and event handlers JSX names, as uses.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "pal",
+    "pal-lang",
+    "pal-plugin"
+  ],
+  "homepage": "https://getpal.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pal-lang/framework-react.git"
+  },
+  "bugs": "https://github.com/pal-lang/framework-react/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "main": "./dist/src/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src",
+    "docs",
+    "conformance",
+    "README.md"
+  ],
+  "pal": {
+    "plugin": 1,
+    "kind": "framework",
+    "id": "react",
+    "contract": 2,
+    "for": [
+      "typescript",
+      "javascript"
+    ],
+    "needs": [
+      "tpl-engine/jsx"
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"dist/test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@pal-lang/cli": "0.1.0",
+    "@pal-lang/tpl-engine-jsx": "0.1.0",
+    "@pal-lang/sdk": "0.1.0",
+    "typescript": "^7.0.2"
+  }
+}
